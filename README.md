@@ -1,44 +1,111 @@
-# MindConnect
+# MindConnect 🧠
 
-MindConnect is a Flutter mobile application designed to connect users with professional counsellors.
+**MindConnect** is a modern, feature-rich Flutter mobile application designed to bridge the gap between mental health professionals and those seeking guidance. It offers a seamless, secure, and intuitive platform for connecting with counsellors, managing appointments, and accessing valuable mental health resources.
 
-## Features
-- **Role-based Authentication**: Separate flows for Counsellors and Counsellees.
-- **Onboarding Tour**: Interactive guide for new users.
-- **Counsellor Profiles**: Detailed profiles with specializations and ratings.
-- **Booking System**: Easy appointment scheduling from availability calendars.
-- **Secure Chat**: Real-time communication between users and counsellors.
-- **Resource Sharing**: Upload and download self-help guides and exercises.
-- **Material 3 Design**: Modern, clean, and accessible UI.
+---
 
-## Tech Stack
-- **Frontend**: Flutter
-- **State Management**: Riverpod
-- **Navigation**: GoRouter
-- **Backend**: Supabase (Auth, DB, Storage)
-- **Local Storage**: SharedPreferences
+## ✨ Key Features
 
-## Getting Started
+### 🔐 User Experience & Security
+- **Dual-Role Portal**: Specialized interfaces and workflows for both **Counsellors** and **Counsellees**.
+- **Interactive Onboarding**: A smooth guided tour to help new users navigate the app's features with ease.
+- **Secure Authentication**: Robust session management and data protection powered by Supabase.
+
+### 📅 Appointment Management
+- **Smart Booking**: Effortless scheduling through interactive availability calendars.
+- **Real-Time Updates**: Stay informed with instant notifications for appointment statuses.
+- **History Tracking**: Keep a comprehensive record of past and upcoming sessions.
+
+### 💬 Communication & Resources
+- **Encrypted Chat**: High-performance, real-time messaging for secure communication.
+- **Resource Center**: A dedicated space for sharing and downloading self-help materials, exercises, and guides.
+- **Profile Discovery**: Detailed counsellor profiles featuring specializations, ratings, and professional backgrounds.
+
+### 🎨 Design & Accessibility
+- **Material 3 UI**: Leveraging the latest design standards for a beautiful, modern look.
+- **Dynamic Theming**: Support for both Light and Dark modes.
+- **Responsive Layout**: Optimized for various screen sizes and orientations.
+
+---
+
+## 🛠 Tech Stack
+
+- **Frontend Framework**: [Flutter](https://flutter.dev/)
+- **State Management**: [Riverpod](https://riverpod.dev/)
+- **Navigation**: [GoRouter](https://pub.dev/packages/go_router)
+- **Backend-as-a-Service**: [Supabase](https://supabase.com/) (Authentication, Database, Real-time, Storage)
+- **Local Persistence**: `SharedPreferences`
+- **Code Generation**: `Freezed` & `JsonSerializable`
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
-- Flutter SDK (>= 3.10.4)
-- A Supabase project
 
-### Setup
-1. Clone the repository.
-2. Run `flutter pub get`.
-3. Update `lib/core/constants.dart` with your Supabase credentials.
-4. Run the SQL from `schema.sql` in your Supabase dashboard.
-5. Create storage buckets `profile-photos` (public) and `resources` (private) in Supabase.
-6. Run `flutter pub run build_runner build` to generate necessary code.
-7. Run the app using `flutter run`.
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (>= 3.10.4)
+- A [Supabase](https://supabase.com/) Project
 
-## Folder Structure
-- `lib/core`: App-wide constants, themes, and configurations.
-- `lib/features`: Business logic and UI organized by feature.
-  - `auth`: Authentication and session management.
-  - `counsellee`: Home screen, browsing, and booking.
-  - `counsellor`: Dashboard, profile management, and scheduling.
-  - `chat`: Real-time messaging.
-  - `appointments`: Booking logic and history.
-  - `resources`: Shared documents and uploads.
+### Installation & Setup
+
+1. **Clone the Repository**
+   ```bash
+   git clone https://github.com/Rogersho/mind-Connect.git
+   cd mind-Connect
+   ```
+
+2. **Install Dependencies**
+   ```bash
+   flutter pub get
+   ```
+
+3. **Configure Environment**
+   Update your Supabase credentials in `lib/core/constants.dart`:
+   ```dart
+   static const supabaseUrl = 'YOUR_SUPABASE_URL';
+   static const supabaseAnonKey = 'YOUR_SUPABASE_ANON_KEY';
+   ```
+
+4. **Initialize Database**
+   Execute the contents of `schema.sql` in your Supabase SQL Editor to set up the necessary tables and policies.
+
+5. **Set Up Storage**
+   In your Supabase Storage dashboard, create the following buckets:
+   - `profile-photos`: Set as **Public**.
+   - `resources`: Set as **Private**.
+
+6. **Build Generated Code**
+   ```bash
+   flutter pub run build_runner build --delete-conflicting-outputs
+   ```
+
+7. **Run the App**
+   ```bash
+   flutter run
+   ```
+
+---
+
+## 📂 Project Structure
+
+- `lib/core`: Foundation layers including theme, constants, and global providers.
+- `lib/features`: Domain-driven feature modules.
+    - `auth`: Authentication logic, registration, and login flows.
+    - `counsellee`: Features specific to therapy seekers (browsing, booking).
+    - `counsellor`: Tools for professionals (dashboard, schedule management).
+    - `chat`: Real-time messaging implementation.
+    - `appointments`: Core booking logic and scheduling service.
+    - `resources`: File management and shared document logic.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
